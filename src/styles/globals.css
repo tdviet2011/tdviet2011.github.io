@@ -188,7 +188,7 @@ img { max-width: 100%; }
 .about-signature .eyebrow { color: var(--subtle); font-size: 11px; }
 
 /* Skills */
-.skills-section { border-block: 1px solid var(--soft-border); background: color-mix(in srgb,var(--surface) 40%,var(--bg)); }
+.skills-section { border-block: 1px solid var(--soft-border); background: color-mix(in srgb,var(--surface) 45%,transparent); }
 .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 42px; gap: 16px; }
 .skills-grid > .reveal { height: 100%; }
 .skill-card { padding: 25px 22px 28px; border: 1px solid var(--border); border-radius: 5px; height: 100%; background: var(--bg); }
@@ -263,7 +263,7 @@ img { max-width: 100%; }
 .supporting-row:hover > svg { color: var(--accent); }
 
 /* Research */
-.research-section { background: color-mix(in srgb,var(--surface) 40%,var(--bg)); border-block: 1px solid var(--soft-border); }
+.research-section { background: color-mix(in srgb,var(--surface) 45%,transparent); border-block: 1px solid var(--soft-border); }
 .research-grid { display: grid; grid-template-columns: 1.13fr 1fr; gap: 24px; margin-top: 43px; }
 .research-grid > .reveal { height: 100%; }
 .research-primary, .research-secondary { border: 1px solid var(--border); border-radius: 6px; padding: 34px; height: 100%; background: var(--bg); }
@@ -1216,3 +1216,6 @@ html.booting body { overflow: hidden; }
 .visual-dff-timing .visual-caption { top: 20px; bottom: auto; }
 @media (min-width: 1101px) { .project-visual { height: 320px; } }
 @media (max-width: 760px) { .visual-dff-timing .visual-caption { display: none; } .visual-dff-timing .card-render { inset: 62px 0 0 22%; width: 78%; height: calc(100% - 66px); } }
+
+/* Faint wave surfaces behind the page */
+.wave-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
