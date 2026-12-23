@@ -122,7 +122,7 @@ export function circuitTransition(action, { label = '', quick = false } = {}) {
     }
   }
   function change() { if (!switched) { switched = true; action(); } }
-  function finish() { cancelAnimationFrame(frame); change(); canvas.remove(); current = null; }
+  function finish() { cancelAnimationFrame(frame); clearTimeout(limit); change(); canvas.remove(); current = null; }
   function tick(now) {
     if (!start) start = now;
     if (!switched) {
@@ -140,6 +140,8 @@ export function circuitTransition(action, { label = '', quick = false } = {}) {
     frame = requestAnimationFrame(tick);
   }
   current = { finish };
+  // A browser that stops drawing (background pane, very slow machine) must still get the new page.
+  const limit = setTimeout(finish, 2200);
   frame = requestAnimationFrame(tick);
 }
 
