@@ -178,6 +178,40 @@ export const diagrams = {
     ],
   },
 
+  // DFF_TG schematic (22 transistors) and the OCEAN measurement flow around it
+  dff: {
+    w: 1000, h: 520,
+    alt: bi('Transmission-gate D flip-flop and the automated setup, hold and clock-to-Q measurement flow', 'D flip-flop cổng truyền và quy trình tự động đo setup, hold và clock-to-Q'),
+    groups: [{ x: 110, y: 14, w: 780, h: 292, label: 'DFF_TG · 22 transistors · gpdk090' }, { x: 8, y: 330, w: 984, h: 176, label: bi('OCEAN script · repeated for 90 PVT points', 'Script OCEAN · lặp lại cho 90 điểm PVT') }],
+    nodes: [
+      { id: 'd', tone: 'io', x: 8, y: 66, w: 74, h: 40, title: 'D' },
+      { id: 'tg1', tone: 'ctrl', x: 134, y: 50, w: 126, h: 72, title: 'TG1', lines: bi(['on when CLK = 0'], ['dẫn khi CLK = 0']) },
+      { id: 'm', tone: 'core', x: 300, y: 50, w: 126, h: 72, title: 'INV1', lines: [bi('master', 'tầng chủ')] },
+      { id: 'mf', tone: 'mem', x: 300, y: 160, w: 126, h: 72, title: 'INVW + TG2', lines: bi(['weak feedback'], ['hồi tiếp yếu']) },
+      { id: 'tg3', tone: 'ctrl', x: 466, y: 50, w: 126, h: 72, title: 'TG3', lines: bi(['on when CLK = 1'], ['dẫn khi CLK = 1']) },
+      { id: 's', tone: 'core', x: 632, y: 50, w: 126, h: 72, title: 'INV3', lines: [bi('slave', 'tầng tớ')] },
+      { id: 'sf', tone: 'mem', x: 632, y: 160, w: 126, h: 72, title: 'INVW + TG4', lines: bi(['weak feedback'], ['hồi tiếp yếu']) },
+      { id: 'o', tone: 'core', x: 786, y: 224, w: 90, h: 60, title: 'INV', lines: [bi('output', 'ngõ ra')] },
+      { id: 'q', tone: 'io', x: 918, y: 234, w: 74, h: 40, title: 'Q' },
+      { id: 'clk', tone: 'io', x: 8, y: 238, w: 74, h: 40, title: 'CLK' },
+      { id: 'buf', tone: 'ctrl', x: 134, y: 226, w: 126, h: 64, title: 'CLK_BUF', lines: ['CLKB · CLKI'] },
+      { id: 'a', tone: 'io', x: 26, y: 370, w: 160, h: 106, title: bi('Condition', 'Điều kiện'), lines: ['NN FF SS FS SF', '1.08 / 1.2 / 1.32 V', '−40 / 27 / 125 °C'] },
+      { id: 'b', tone: 'core', x: 220, y: 370, w: 160, h: 106, title: bi('Nominal T_C-Q', 'T_C-Q danh định'), lines: bi(['D stable 1 ns early', 'limit = 1.10 × T_C-Q'], ['D ổn định sớm 1 ns', 'ngưỡng = 1,10 × T_C-Q']) },
+      { id: 'c', tone: 'core', x: 414, y: 370, w: 160, h: 106, title: bi('Bisection', 'Chia đôi'), lines: bi(['T_setup, then T_hold', '11 halvings each', 'final step < 1 ps'], ['T_setup rồi T_hold', '11 lần chia mỗi biên', 'bước cuối < 1 ps']) },
+      { id: 'e', tone: 'check', x: 608, y: 370, w: 170, h: 106, title: bi('Check the limit', 'Kiểm biên'), lines: bi(['at limit: must pass', 'limit − 2 ps: must fail'], ['tại biên: phải đạt', 'biên − 2 ps: phải hỏng']) },
+      { id: 'f', tone: 'mem', x: 812, y: 370, w: 162, h: 106, title: 'CSV', lines: bi(['value + status', 'per point'], ['giá trị + trạng thái', 'của từng điểm']) },
+    ],
+    edges: [
+      { d: 'M82 86 H134' }, { d: 'M260 86 H300' }, { d: 'M426 86 H466' }, { d: 'M592 86 H632' },
+      { d: 'M446 86 V196 H426' }, { d: 'M300 196 H280 V86', noArrow: true },
+      { d: 'M758 86 H774 V196 H758' }, { d: 'M632 196 H612 V86', noArrow: true },
+      { d: 'M612 196 V254 H786' }, { d: 'M876 254 H918' },
+      { d: 'M82 258 H134', tone: 'ctrl' }, { d: 'M197 226 V122', tone: 'ctrl' },
+      { d: 'M260 258 H529 V122', tone: 'ctrl', label: bi('clock phases to every TG', 'pha clock tới mọi TG'), lx: 395, ly: 276 },
+      { d: 'M186 423 H220' }, { d: 'M380 423 H414' }, { d: 'M574 423 H608' }, { d: 'M778 423 H812' },
+    ],
+  },
+
   // LDPCg5p16codec — reference QC-LDPC codec with fixes marked
   ldpc: {
     w: 1000, h: 500,

@@ -1,0 +1,25 @@
+.pvt-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.pvt-choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.pvt-choice button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font: 400 12px 'JetBrains Mono', monospace; color: var(--muted); background: var(--bg); }
+.pvt-choice button:hover { color: var(--text); }
+.pvt-choice button[aria-pressed='true'] { color: var(--text); border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, var(--bg)); }
+.pvt-scroll { overflow-x: auto; }
+.pvt-table { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font: 400 12px 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.pvt-table caption { text-align: left; padding: 0 2px 8px; color: var(--muted); }
+.pvt-table th { padding: 5px 2px; font-weight: 400; color: var(--muted); }
+.pvt-table tbody th { color: var(--text); }
+.pvt-table td { padding: 0; }
+.pvt-table td button { width: 100%; min-height: 38px; border-radius: 4px; border: 2px solid transparent; font: inherit; color: var(--text); background: color-mix(in srgb, var(--cyan) var(--heat), var(--bg)); }
+.pvt-table td button:hover { border-color: var(--muted); }
+.pvt-table td button.is-worst { outline: 2px dashed var(--amber); outline-offset: -4px; }
+.pvt-table td button[aria-pressed='true'] { border-color: var(--text); }
+.pvt-detail { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; }
+.pvt-detail dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 8px; font: 400 12px 'JetBrains Mono', monospace; }
+.pvt-detail dt { color: var(--muted); } .pvt-detail dd { margin: 2px 0 0; font-size: 14px; color: var(--text); }
+.pvt-detail svg { display: block; width: 100%; min-width: 520px; }
+.pvt-detail svg text { fill: var(--text); font: 400 12px 'JetBrains Mono', monospace; } .pvt-detail svg .pvt-ps { fill: var(--muted); font-size: 11px; }
+.pvt-detail svg path { fill: none; stroke: var(--muted); stroke-width: 1; }
+.pvt-detail svg .pvt-clk, .pvt-detail svg .pvt-data { stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.pvt-detail svg .pvt-edge { stroke-dasharray: 3 4; }
+.pvt-window { fill: var(--accent); opacity: .22; }
+.pvt-detail p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }

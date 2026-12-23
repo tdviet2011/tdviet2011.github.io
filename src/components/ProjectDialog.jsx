@@ -44,7 +44,7 @@ export function ProjectDialog({ project, onClose }) {
 
       {spec && <figure className="architecture-figure">
         <div className="figure-scroll"><BlockDiagram spec={spec} lang={lang}/></div>
-        <figcaption><span>{t.diagramLabel}</span><span className="scroll-hint">{t.scrollHint}</span></figcaption>
+        <figcaption><span>{project.diagramLabel ? text(project.diagramLabel) : t.diagramLabel}</span><span className="scroll-hint">{t.scrollHint}</span></figcaption>
       </figure>}
 
       <ProjectLab key={project.id} id={project.id} lang={lang}/>
