@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePortfolio, useReducedMotion } from '../hooks/usePortfolio';
+import { Chip3D } from './chip3d/Chip3D';
 import './LayeredChip.css';
 
 const projectIds = ['aes-256', 'floating-point-alu', 'tiny-mnist', 'qc-ldpc'];
@@ -71,12 +72,14 @@ function Waveform() {
 }
 
 export function HeroChip() {
-  const { lang } = usePortfolio();
+  const { lang, theme } = usePortfolio();
   const vi = lang === 'vi';
   const reduced = useReducedMotion();
   const uid = useId().replace(/:/g, '');
   const paint = name => `url(#${uid}-${name})`;
   const root = useRef(null);
+  const depth = useRef(0);
+  const [flat, setFlat] = useState(false); // SVG chip for browsers without a usable GPU
   const [layer, setLayer] = useState(2);
   const [hoverFocus, setFocus] = useState(null);
   const [pinned, setPinned] = useState(null);
@@ -97,12 +100,17 @@ export function HeroChip() {
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync); };
   }, []);
   useEffect(() => {
-    if (reduced) { root.current?.style.setProperty('--lc-scroll', '0'); return; }
+    if (reduced) { root.current?.style.setProperty('--lc-scroll', '0'); depth.current = 0; depth.notify?.(0); return; }
     let frame = 0;
     const update = () => {
       frame = 0;
       const box = root.current?.getBoundingClientRect();
-      if (box) root.current.style.setProperty('--lc-scroll', String(Math.min(1, Math.max(0, -box.top / box.height))));
+      if (!box) return;
+      const value = Math.min(1, Math.max(0, -box.top / box.height));
+      if (value === depth.current) return;
+      depth.current = value;
+      root.current.style.setProperty('--lc-scroll', String(value));
+      depth.notify?.(value);
     };
     const scroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', scroll, { passive: true });
@@ -115,7 +123,7 @@ export function HeroChip() {
     ? ['Lớp vỏ bảo vệ · chân kết nối kim loại', 'Liên kết kim loại · nguồn, clock và tín hiệu', 'Các khối RTL · AES / FP32 / INT8 / LDPC']
     : ['Protective package · metallic I/O leads', 'Metal routing · power, clock and signal nets', 'RTL blocks · AES / FP32 / INT8 / LDPC'];
   function tilt(event) {
-    if (halted || event.pointerType === 'touch') return;
+    if (!flat || halted || event.pointerType === 'touch') return;
     const box = event.currentTarget.getBoundingClientRect();
     root.current.style.setProperty('--lc-tilt-x', `${((event.clientY - box.top) / box.height - .5) * -3}deg`);
     root.current.style.setProperty('--lc-tilt-y', `${((event.clientX - box.left) / box.width - .5) * 4}deg`);
@@ -126,7 +134,13 @@ export function HeroChip() {
   }
   return <div ref={root} className={`layered-chip ${halted ? 'lc-halted' : ''}`} data-layer={layer} data-focus={focus || undefined}>
     <div className="lc-stage" onPointerMove={tilt} onPointerLeave={resetTilt}>
-      <svg className="chip-scene lc-scene" viewBox="0 40 900 560" role="img" aria-labelledby={`${uid}-title ${uid}-desc`}>
+      {!flat && <Chip3D macros={macros} layer={layer} focus={focus} running={!paused && !reduced} visible={!hidden} reduced={reduced} dark={theme === 'dark'} scroll={depth}
+        label={vi ? 'Vi mạch 3D tách lớp: vỏ kính, liên kết kim loại và silicon. Kéo để xoay.' : 'Exploded 3D integrated circuit: glass package, metal interconnect and silicon. Drag to rotate.'}
+        callouts={vi
+          ? [['Vỏ bảo vệ', 'Kính trong suốt', 'Chân kim loại'], ['Lớp liên kết', 'Liên kết kim loại', 'Power / clock / signal'], ['Silicon', 'Các khối chức năng', 'AES / FP32 / INT8 / LDPC']]
+          : [['Package', 'Transparent lid', 'Metallic I/O leads'], ['Interconnect', 'Metal routing', 'Power / clock / signal'], ['Silicon', 'RTL architecture', 'AES / FP32 / INT8 / LDPC']]}
+        onHover={setFocus} onPick={id => setPinned(value => value === id ? null : id)} onFail={() => setFlat(true)}/>}
+      {flat && <svg className="chip-scene lc-scene" viewBox="0 40 900 560" role="img" aria-labelledby={`${uid}-title ${uid}-desc`}>
         <title id={`${uid}-title`}>{vi ? 'Vi mạch tách lớp tương tác' : 'Interactive exploded-view integrated circuit'}</title>
         <desc id={`${uid}-desc`}>{vi ? 'Ba lớp: vỏ kính, liên kết kim loại và silicon. Dùng các nút bên dưới để khám phá từng lớp.' : 'Three layers: glass package, metal interconnect and silicon. Use the controls below to explore each layer.'}</desc>
         <defs>
@@ -208,7 +222,7 @@ export function HeroChip() {
         <g className="lc-output-lines" fill="none" stroke="#82e5e4" strokeWidth="1.5">
           {macros.map((macro, i) => { const [x, y] = iso(macro.x + macro.w / 2, macro.y + macro.h / 2); const end = [125, 305, 485, 665][i]; return <g key={macro.id} className={focus === macro.id ? 'is-selected' : ''}><path d={`M${x} ${y}V575Q${x} 589 ${end} 589V637`} className="lc-output-route"/><circle cx={x} cy={y} r="3" fill="#a5f3ed"/></g>; })}
         </g>
-      </svg>
+      </svg>}
     </div>
     <div className="lc-console">
       <div className="lc-layer-controls" role="group" aria-label={vi ? 'Khám phá các lớp vi mạch' : 'Explore chip layers'}>
@@ -221,6 +235,6 @@ export function HeroChip() {
     <div className="lc-macro-controls" role="group" aria-label={vi ? 'Chọn khối RTL' : 'Select an RTL block'}>
       {macros.map(macro => <button key={macro.id} type="button" aria-pressed={pinned === macro.id} onClick={() => setPinned(value => value === macro.id ? null : macro.id)}>{macro.name}</button>)}
     </div>
-    <p className="lc-caption">{vi ? 'Minh họa kiến trúc · chọn lớp để khám phá' : 'Architecture illustration · select a layer to explore'}</p>
+    <p className="lc-caption">{vi ? 'Minh họa kiến trúc · kéo để xoay, chọn lớp để khám phá' : 'Architecture illustration · drag to rotate, select a layer to explore'}</p>
   </div>;
 }

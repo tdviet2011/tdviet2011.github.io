@@ -24,6 +24,20 @@
 .layered-chip { --lc-scroll: 0; --lc-tilt-x: 0deg; --lc-tilt-y: 0deg; position: relative; color: var(--text); font-family: 'JetBrains Mono', monospace; }
 .lc-stage { perspective: 1100px; }
 .layered-chip .lc-scene { overflow: visible; width: 100%; height: auto; transform: rotateX(var(--lc-tilt-x)) rotateY(var(--lc-tilt-y)); transition: transform .3s ease-out; }
+.lc-3d { position: relative; aspect-ratio: 900 / 600; }
+.lc-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; touch-action: pan-y; cursor: grab; mask: linear-gradient(90deg, transparent, #000 7%, #000 84%, transparent), linear-gradient(#000 88%, transparent); mask-composite: intersect; }
+.lc-3d canvas.is-dragging { cursor: grabbing !important; }
+.lc-overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .9s .3s; }
+.lc-3d .is-ready { opacity: 1; }
+.lc-overlay svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lc-lead { fill: none; stroke: var(--cyan); stroke-opacity: .65; }
+.lc-lead-dot { fill: var(--cyan); }
+.lc-note { position: absolute; left: 79%; display: grid; gap: 3px; white-space: nowrap; font: 400 11px 'JetBrains Mono', monospace; color: var(--muted); }
+.lc-note strong { font: 500 15px 'Inter', sans-serif; color: var(--text); }
+.lc-note:nth-of-type(1) { top: 9%; } .lc-note:nth-of-type(2) { top: 36%; } .lc-note:nth-of-type(3) { top: 63%; }
+.lc-overlay .block { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+.lc-overlay svg, .lc-note { transition: opacity .5s; }
+.layered-chip[data-layer='0'] .lc-overlay svg, .layered-chip[data-layer='0'] .lc-note { opacity: 0; }
 .lc-chip-object { animation: lc-float 7s ease-in-out infinite; }
 .lc-package, .lc-interconnect, .lc-silicon { transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity .7s, filter .7s; }
 .lc-package { transform: translateY(calc(-210px - var(--lc-scroll) * 26px)); }
@@ -107,7 +121,8 @@
   .lc-console { margin: -3px 0 0; padding: 11px 14px 5px; }
   .lc-stage { margin-inline: -7px; overflow: hidden; }
   .layered-chip .lc-scene { width: 125%; margin-left: -3%; }
-  .lc-callouts, .lc-callout-text { display: none; }
+  .lc-callouts, .lc-callout-text, .lc-overlay svg, .lc-note { display: none; }
+  .lc-3d { aspect-ratio: 1 / .92; }
   .lc-layer-controls button { min-height: 40px; font-size: 11px; }
   .lc-layer-description { font-size: 10px; }
   .lc-console-footer { font-size: 9px; }
