@@ -14,7 +14,7 @@ const PROOFS = [
   ['aes-256', 'floating-point-alu'],
   ['aes-256', 'tiny-mnist'],
   ['pcb-studies', 'embedded-control'],
-  ['floating-point-alu', 'pcb-studies'],
+  ['dff-timing', 'floating-point-alu'],
 ];
 const netPaths = ['M104 105H210V210', 'M316 105H230V210H210', 'M104 315H190V230H210V210', 'M316 315H230V230H210V210'];
 const backplane = Array.from({ length: 66 }, (_, i) => {

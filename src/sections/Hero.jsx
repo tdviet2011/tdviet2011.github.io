@@ -43,11 +43,12 @@ export function Hero({ onOpen }) {
         <p className="hero-description">{t.heroDescription}</p>
         <div className="hero-actions"><a className="button button-primary" href={`mailto:${profile.email}`}><Icon name="mail" size={18}/>{t.emailMe}<Icon name="diagonal" size={17}/></a><a className="button button-secondary" href={`${import.meta.env.BASE_URL}${profile.cv}`} download><Icon name="download" size={18}/>{t.downloadCv}</a><a className="button button-quiet" href="#projects">{t.explore}<Icon name="arrow" size={18}/></a></div>
         <TypeLine/>
+        <dl className="hero-proof">{t.heroProof.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
       <div className="hero-visual"><HeroChip/></div>
     </div>
     <ul className="tech-bar" aria-label="Focus">{[['terminal', 'Verilog'], ['signal', 'SystemVerilog'], ['check', 'RTL Verification'], ['chip', 'FPGA']].map(([icon, label]) => <li key={label}><Icon name={icon} size={18}/>{label}</li>)}</ul>
-    <div className="hero-project-strip">{[['aes-256','AES-256','01'],['floating-point-alu','FLOAT32','02'],['tiny-mnist','INT8 / MNIST','03'],['qc-ldpc','QC-LDPC','04']].map(([id,label,number],i) => <button key={id} onMouseEnter={() => chipFocus(id)} onMouseLeave={() => chipFocus(null)} onFocus={() => chipFocus(id)} onBlur={() => chipFocus(null)} onClick={() => goToProject(id, onOpen)}><span className="strip-number">{number}</span><span><strong>{label}</strong><small>{t.rail[i]}</small></span><Icon name="diagonal" size={18}/></button>)}</div>
+    <div className="hero-project-strip">{[['aes-256','AES-256','01'],['dff-timing','SETUP / HOLD','02'],['floating-point-alu','FLOAT32','03'],['tiny-mnist','INT8 / MNIST','04'],['qc-ldpc','QC-LDPC','05']].map(([id,label,number],i) => <button key={id} onMouseEnter={() => chipFocus(id)} onMouseLeave={() => chipFocus(null)} onFocus={() => chipFocus(id)} onBlur={() => chipFocus(null)} onClick={() => goToProject(id, onOpen)}><span className="strip-number">{number}</span><span><strong>{label}</strong><small>{t.rail[i]}</small></span><Icon name="diagonal" size={18}/></button>)}</div>
     <div className="hero-bottomline"><span>{t.heroEyebrow}</span><a href="#about" aria-label={t.nav[0]}><span>{t.scrollExplore}</span><span aria-hidden="true">↓</span></a></div>
   </section>;
 }

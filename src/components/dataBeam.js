@@ -1,3 +1,5 @@
+import { circuitTransition, jumpTo } from './circuitTransition';
+
 // Fires a neon "data line" from the hero chip to the element the visitor picked,
 // lights that element up, then runs the action (open a project, scroll, ...).
 const NS = 'http://www.w3.org/2000/svg';
@@ -60,7 +62,7 @@ function energize(svg, target, color) {
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function fireBeam(target, action, { delay = 340, from = null } = {}) {
+export function fireBeam(target, action, { delay = 120, from = null } = {}) {
   if (!target || reduced() || busy) { action?.(); return; }
   busy = true;
   const svg = getLayer();
@@ -96,7 +98,7 @@ export function goToProject(id, fallback) {
   const card = document.querySelector(`.project-card[data-project="${id}"]`);
   if (!card) { fallback?.(id); return; }
   chipFocus(id);
-  const smooth = !reduced();
-  card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
-  setTimeout(() => { chipFocus(null); fireBeam(card, null, { from: id, delay: 0 }); card.classList.add('card-picked'); setTimeout(() => card.classList.remove('card-picked'), 2600); }, smooth ? 700 : 0);
+  const label = card.querySelector('h3')?.textContent;
+  circuitTransition(() => jumpTo(card, 'center'), { label });
+  setTimeout(() => { chipFocus(null); fireBeam(card, null, { from: id, delay: 0 }); card.classList.add('card-picked'); setTimeout(() => card.classList.remove('card-picked'), 2600); }, reduced() ? 0 : 980);
 }

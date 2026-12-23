@@ -1,5 +1,4 @@
 /* Scoped to this hero so concurrent changes to the rest of the portfolio stay independent. */
-.hero-layered { width: min(1440px, calc(100% - 80px)); }
 .hero-layered .hero-grid { grid-template-columns: minmax(0, .84fr) minmax(0, 1.35fr); gap: 12px; padding-top: 24px; padding-bottom: 24px; }
 .hero-layered .hero-copy { padding-top: 48px; padding-bottom: 12px; align-self: start; }
 .hero-layered .hero-visual { min-width: 0; padding-top: 0; }
@@ -53,7 +52,7 @@
 .lc-callout-text tspan { fill: var(--muted); font: 400 12px 'JetBrains Mono', monospace; }
 .lc-macro .block { fill: #282139; stroke: #b399d3; stroke-width: 1; transition: fill .3s, stroke .3s; }
 .lc-macro { transition: opacity .3s; }
-.lc-macro-name { fill: #f5efff; font: 600 9px 'Inter', sans-serif; }
+.lc-macro-name { fill: #f5efff; font: 600 11px 'Inter', sans-serif; }
 .layered-chip[data-focus] .lc-macro { opacity: .3; }
 .layered-chip[data-focus='aes-256'] .blk-aes-256, .layered-chip[data-focus='floating-point-alu'] .blk-floating-point-alu, .layered-chip[data-focus='tiny-mnist'] .blk-tiny-mnist, .layered-chip[data-focus='qc-ldpc'] .blk-qc-ldpc { opacity: 1; }
 .layered-chip[data-focus='aes-256'] .blk-aes-256 .block, .layered-chip[data-focus='floating-point-alu'] .blk-floating-point-alu .block, .layered-chip[data-focus='tiny-mnist'] .blk-tiny-mnist .block, .layered-chip[data-focus='qc-ldpc'] .blk-qc-ldpc .block { fill: #284459; stroke: #aaf8f0; stroke-width: 2; }
@@ -78,18 +77,18 @@
 .lc-layer-controls button[aria-pressed='true']:hover { color: var(--accent-ink); background: var(--accent-strong); }
 .lc-layer-description { min-height: 24px; display: grid; align-items: center; margin-top: 3px; font-size: 10px; line-height: 1.5; color: var(--muted); }
 .lc-waveform { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 10px; padding-block: 8px; color: var(--cyan); }
-.lc-signal-names { display: grid; align-items: center; font-size: 10px; color: var(--text); }
+.lc-signal-names { display: grid; align-items: center; font-size: 11px; color: var(--text); }
 .lc-waveform svg { width: 100%; height: 48px; overflow: hidden; }
 .lc-wave-scroll { animation: lc-wave 20s linear infinite; }
 .lc-wave-scroll path { stroke: currentColor; fill: none; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .lc-wave-scroll path:nth-child(2) { opacity: .8; }
 .lc-wave-scroll path:nth-child(3) { opacity: .6; }
-.lc-console-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--soft-border); padding-top: 4px; color: var(--muted); font-size: 9px; }
+.lc-console-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--soft-border); padding-top: 4px; color: var(--muted); font-size: 11px; }
 .lc-console-footer button { min-height: 32px; font: inherit; color: var(--accent); }
 .lc-macro-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 12px 15% 0 6%; }
-.lc-macro-controls button { min-height: 32px; padding: 5px 8px; font: 400 10px 'JetBrains Mono', monospace; border: 1px solid var(--soft-border); color: var(--muted); border-radius: 4px; }
+.lc-macro-controls button { min-height: 32px; padding: 5px 8px; font: 400 11px 'JetBrains Mono', monospace; border: 1px solid var(--soft-border); color: var(--muted); border-radius: 4px; }
 .lc-macro-controls button:hover, .lc-macro-controls button[aria-pressed='true'] { color: var(--cyan); border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 5%, transparent); }
-.lc-caption { text-align: center; margin: 10px 15% 0 6%; font-size: 9px; color: var(--subtle); line-height: 1.6; }
+.lc-caption { text-align: center; margin: 10px 15% 0 6%; font-size: 11px; color: var(--subtle); line-height: 1.6; }
 .lc-halted *, .lc-halted *::before, .lc-halted *::after { animation-play-state: paused !important; }
 .layered-chip[data-layer='0'] .lc-callouts, .layered-chip[data-layer='0'] .lc-callout-text { opacity: 0; }
 :root[data-theme='light'] .lc-console { background: var(--surface); }
@@ -100,7 +99,6 @@
 @keyframes lc-wave { to { transform: translateX(-580px); } }
 @media (min-width: 1600px) { .hero-layered .hero-grid { padding-top: 35px; } }
 @media (max-width: 1100px) {
-  .hero-layered { width: calc(100% - 56px); }
   .hero-layered .hero-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .hero-layered h1 { font-size: 78px; }
   .hero-layered .hero-description { font-size: 14px; }
@@ -109,10 +107,9 @@
   .hero-layered .hero-project-strip > button { padding: 18px 12px; gap: 8px; }
   .hero-layered .hero-project-strip strong { font-size: 15px; }
   .lc-console { margin-right: 5%; margin-left: 0; }
-  .lc-console-footer { font-size: 8px; }
+  .lc-console-footer { font-size: 11px; }
 }
 @media (max-width: 760px) {
-  .hero-layered { width: calc(100% - 36px); }
   .hero-layered .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 32px; gap: 24px; }
   .hero-layered h1 { font-size: clamp(68px, 14vw, 100px); }
   .hero-layered .hero-description { font-size: 16px; max-width: 540px; }
@@ -125,7 +122,7 @@
   .lc-3d { aspect-ratio: 1 / .92; }
   .lc-layer-controls button { min-height: 40px; font-size: 11px; }
   .lc-layer-description { font-size: 10px; }
-  .lc-console-footer { font-size: 9px; }
+  .lc-console-footer { font-size: 11px; }
   .lc-console-footer button { min-height: 40px; }
   .lc-macro-controls, .lc-caption { margin-inline: 0; }
   .lc-macro-controls button { min-height: 40px; font-size: 11px; }
